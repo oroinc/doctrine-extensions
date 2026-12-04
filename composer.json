@@ -1,9 +1,9 @@
 {
     "name": "oro/doctrine-extensions",
     "type": "library",
-    "description": "Doctrine Extensions for MySQL and PostgreSQL.",
+    "description": "Doctrine Extensions for MySQL, PostgreSQL and SQLite.",
     "homepage": "https://github.com/oroinc/doctrine-extensions/",
-    "keywords": ["database", "mysql", "postgresql", "dql", "function", "doctrine", "type"],
+    "keywords": ["database", "mysql", "postgresql", "sqlite", "dql", "function", "doctrine", "type"],
     "license": "MIT",
     "authors": [
         {

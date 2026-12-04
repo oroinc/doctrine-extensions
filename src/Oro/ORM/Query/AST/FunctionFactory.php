@@ -6,6 +6,7 @@ namespace Oro\ORM\Query\AST;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\ORM\Query\QueryException;
 use Oro\ORM\Query\AST\Platform\Functions\PlatformFunctionNode;
 
@@ -25,6 +26,8 @@ class FunctionFactory
             $platformName = 'postgresql';
         } elseif ($platform instanceof MySQLPlatform) {
             $platformName = 'mysql';
+        } elseif ($platform instanceof SQLitePlatform) {
+            $platformName = 'sqlite';
         } else {
             throw QueryException::syntaxError(
                 \sprintf(

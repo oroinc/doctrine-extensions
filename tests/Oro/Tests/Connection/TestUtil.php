@@ -6,6 +6,7 @@ namespace Oro\Tests\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\ORMSetup;
 
@@ -27,7 +28,12 @@ class TestUtil
             if (\PHP_VERSION_ID >= 80400 && \method_exists($config, 'enableNativeLazyObjects')) {
                 $config->enableNativeLazyObjects(true);
             }
-            self::$entityManager = new EntityManager(DriverManager::getConnection($dbParams), $config);
+            $connection = DriverManager::getConnection($dbParams);
+            if ($connection->getDatabasePlatform() instanceof SQLitePlatform) {
+                // SQLite has no built-in MD5 function.
+                $connection->getNativeConnection()->sqliteCreateFunction('md5', 'md5', 1);
+            }
+            self::$entityManager = new EntityManager($connection, $config);
         }
 
         if (self::$entityManager) {
@@ -68,6 +74,10 @@ class TestUtil
             $connectionParams['unix_socket'] = $GLOBALS['db_unix_socket'];
         }
 
+        if (isset($GLOBALS['db_path'])) {
+            $connectionParams['path'] = $GLOBALS['db_path'];
+        }
+
         return $connectionParams;
     }
 
@@ -85,6 +95,8 @@ class TestUtil
             return 'mysql';
         } elseif ($platform instanceof PostgreSQLPlatform) {
             return 'postgresql';
+        } elseif ($platform instanceof SQLitePlatform) {
+            return 'sqlite';
         }
 
         throw new \Exception(sprintf('Platform "%s" not supported', $platform::class));

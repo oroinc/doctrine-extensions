@@ -1,0 +1,118 @@
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(MICROSECOND, '2014-01-01 00:00:00', '2014-01-01 00:00:10.100') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-01 00:00:10.100') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:10.100', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 10100000
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(MICROSECOND, '2014-01-01 00:00:00.121212', '2014-01-01 00:00:03') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-01 00:00:03') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:03', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00.121212') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00.121212', 21) || '000000', 1, 6) AS INTEGER))) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 2878788
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(SECOND, '2014-01-01 00:00:00.123', '2014-01-01 00:00:10') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-01 00:00:10') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:10', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00.123') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00.123', 21) || '000000', 1, 6) AS INTEGER))) / 1000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 9
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(SECOND, '2014-01-01 00:00:00.111', '2014-01-01 00:00:07.845') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-01 00:00:07.845') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:07.845', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00.111') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00.111', 21) || '000000', 1, 6) AS INTEGER))) / 1000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 7
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(MINUTE, '2014-01-01 00:00:00', '2014-01-01 00:10:40') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-01 00:10:40') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:10:40', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) / 60000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 10
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(HOUR, '2014-01-01 00:00:00', '2014-01-01 10:10:10') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-01 10:10:10') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 10:10:10', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) / 3600000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 10
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(DAY, '2014-01-01 00:00:00', '2014-01-11 10:10:10') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-01-11 10:10:10') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-11 10:10:10', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) / 86400000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 10
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(DAY, '2016-01-01 00:00:00', '2017-01-01 00:00:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2017-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2016-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2016-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) / 86400000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 366
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(DAY, '2016-01-01 00:00:00', '2017-01-02 00:10:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2017-01-02 00:10:00') AS INTEGER) * 1000000 + CAST(substr(substr('2017-01-02 00:10:00', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2016-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2016-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) / 86400000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 367
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(WEEK, '2014-01-01 00:00:00', '2014-03-15 10:10:10') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT ((CAST(strftime('%s', '2014-03-15 10:10:10') AS INTEGER) * 1000000 + CAST(substr(substr('2014-03-15 10:10:10', 21) || '000000', 1, 6) AS INTEGER)) - (CAST(strftime('%s', '2014-01-01 00:00:00') AS INTEGER) * 1000000 + CAST(substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6) AS INTEGER))) / 604800000000 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 10
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(MONTH, '2016-01-01 00:00:00', '2017-01-01 00:00:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:00') * 12 + strftime('%m', '2016-01-01 00:00:00'))) - (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:00') * 12 + strftime('%m', '2016-01-01 00:00:00'))) > 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2016-01-01 00:00:00') || substr(substr('2016-01-01 00:00:00', 21) || '000000', 1, 6))) + (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:00') * 12 + strftime('%m', '2016-01-01 00:00:00'))) < 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2016-01-01 00:00:00') || substr(substr('2016-01-01 00:00:00', 21) || '000000', 1, 6)))) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 12
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(MONTH, '2016-01-01 00:00:01', '2017-01-01 00:00:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) - (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) > 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6))) + (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) < 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6)))) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 11
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(MONTH, '2016-01-01 00:00:01', '2017-02-01 00:00:02') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2017-02-01 00:00:02') * 12 + strftime('%m', '2017-02-01 00:00:02')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) - (((strftime('%Y', '2017-02-01 00:00:02') * 12 + strftime('%m', '2017-02-01 00:00:02')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) > 0 AND (strftime('%d%H%M%S', '2017-02-01 00:00:02') || substr(substr('2017-02-01 00:00:02', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6))) + (((strftime('%Y', '2017-02-01 00:00:02') * 12 + strftime('%m', '2017-02-01 00:00:02')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) < 0 AND (strftime('%d%H%M%S', '2017-02-01 00:00:02') || substr(substr('2017-02-01 00:00:02', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6)))) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 13
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(QUARTER, '2014-01-01 00:00:00', '2015-04-15 10:10:10') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2015-04-15 10:10:10') * 12 + strftime('%m', '2015-04-15 10:10:10')) - (strftime('%Y', '2014-01-01 00:00:00') * 12 + strftime('%m', '2014-01-01 00:00:00'))) - (((strftime('%Y', '2015-04-15 10:10:10') * 12 + strftime('%m', '2015-04-15 10:10:10')) - (strftime('%Y', '2014-01-01 00:00:00') * 12 + strftime('%m', '2014-01-01 00:00:00'))) > 0 AND (strftime('%d%H%M%S', '2015-04-15 10:10:10') || substr(substr('2015-04-15 10:10:10', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2014-01-01 00:00:00') || substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6))) + (((strftime('%Y', '2015-04-15 10:10:10') * 12 + strftime('%m', '2015-04-15 10:10:10')) - (strftime('%Y', '2014-01-01 00:00:00') * 12 + strftime('%m', '2014-01-01 00:00:00'))) < 0 AND (strftime('%d%H%M%S', '2015-04-15 10:10:10') || substr(substr('2015-04-15 10:10:10', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2014-01-01 00:00:00') || substr(substr('2014-01-01 00:00:00', 21) || '000000', 1, 6)))) / 3 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 5
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(QUARTER, '2016-01-01 00:00:01', '2016-06-01 00:00:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2016-06-01 00:00:00') * 12 + strftime('%m', '2016-06-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) - (((strftime('%Y', '2016-06-01 00:00:00') * 12 + strftime('%m', '2016-06-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) > 0 AND (strftime('%d%H%M%S', '2016-06-01 00:00:00') || substr(substr('2016-06-01 00:00:00', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6))) + (((strftime('%Y', '2016-06-01 00:00:00') * 12 + strftime('%m', '2016-06-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) < 0 AND (strftime('%d%H%M%S', '2016-06-01 00:00:00') || substr(substr('2016-06-01 00:00:00', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6)))) / 3 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 1
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(YEAR, '2016-01-01 00:00:00', '2017-01-01 00:00:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:00') * 12 + strftime('%m', '2016-01-01 00:00:00'))) - (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:00') * 12 + strftime('%m', '2016-01-01 00:00:00'))) > 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2016-01-01 00:00:00') || substr(substr('2016-01-01 00:00:00', 21) || '000000', 1, 6))) + (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:00') * 12 + strftime('%m', '2016-01-01 00:00:00'))) < 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2016-01-01 00:00:00') || substr(substr('2016-01-01 00:00:00', 21) || '000000', 1, 6)))) / 12 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 1
+
+- functions:
+    - { name: "timestampdiff", className: "Oro\\ORM\\Query\\AST\\Functions\\Numeric\\TimestampDiff", type: "numeric" }
+  dql: "SELECT TIMESTAMPDIFF(YEAR, '2016-01-01 00:00:01', '2017-01-01 00:00:00') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) - (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) > 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) < (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6))) + (((strftime('%Y', '2017-01-01 00:00:00') * 12 + strftime('%m', '2017-01-01 00:00:00')) - (strftime('%Y', '2016-01-01 00:00:01') * 12 + strftime('%m', '2016-01-01 00:00:01'))) < 0 AND (strftime('%d%H%M%S', '2017-01-01 00:00:00') || substr(substr('2017-01-01 00:00:00', 21) || '000000', 1, 6)) > (strftime('%d%H%M%S', '2016-01-01 00:00:01') || substr(substr('2016-01-01 00:00:01', 21) || '000000', 1, 6)))) / 12 AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 0

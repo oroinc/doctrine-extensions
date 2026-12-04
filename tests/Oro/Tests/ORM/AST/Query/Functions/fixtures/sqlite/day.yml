@@ -1,0 +1,13 @@
+- functions:
+    - { name: "day", className: "Oro\\ORM\\Query\\AST\\Functions\\SimpleFunction", type: "numeric" }
+  dql: "SELECT DAY(f.createdAt) FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT CAST(strftime('%d', t0_.created_at) AS INTEGER) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 4
+
+- functions:
+    - { name: "day", className: "Oro\\ORM\\Query\\AST\\Functions\\SimpleFunction", type: "numeric" }
+  dql: "SELECT DAY('2014-01-04 12:11:13') FROM Oro\\Entities\\Foo f WHERE f.id = 1"
+  sql: "SELECT CAST(strftime('%d', '2014-01-04 12:11:13') AS INTEGER) AS sclr_0 FROM test_foo t0_ WHERE t0_.id = 1"
+  expectedResult:
+      - 4

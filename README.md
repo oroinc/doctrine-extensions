@@ -22,7 +22,7 @@ Table of Contents
 DQL Functions
 =============
 
-This library provides a set of Doctrine DQL functions for MySQL and PostgreSQL.
+This library provides a set of Doctrine DQL functions for MySQL, PostgreSQL and SQLite.
 
 Available functions:
 
@@ -87,6 +87,23 @@ GROUP_CONCAT([DISTINCT] expr [,expr ...]
 |%Y|Year, numeric, four digits|
 |%y|Year, numeric (two digits)|
 |%%|A literal % character|
+
+### SQLite
+
+SQLite 3.44 or newer is required, built with the math functions (`SQLITE_ENABLE_MATH_FUNCTIONS`) for `CEIL` and `POW`.
+
+* `MD5` is not built into SQLite, register it on the connection:
+```php
+$connection->getNativeConnection()->sqliteCreateFunction('md5', 'md5', 1);
+```
+* `CONVERT_TZ` supports offsets like `+01:00` only, not named time zones.
+* `DATE_FORMAT` requires a string literal as format.
+* `TIMESTAMPDIFF(MICROSECOND, ...)` expects datetimes written as `YYYY-MM-DD HH:MM:SS.ffffff`, without a time zone suffix. The same applies to the fraction used by the other units.
+* `CAST(expr as json)` returns minified JSON.
+* `CAST` to `int`, `integer` or `bigint` truncates decimals instead of rounding them, and the precision of `decimal` is ignored.
+* `ROUND` treats a negative precision as 0.
+* `TIMESTAMP`, `TIME` and `CAST` to `datetime` or `time` drop fractions of a second.
+* `DATE_FORMAT` leaves specifiers which are not listed above unchanged.
 
 Installation
 ------------
@@ -231,7 +248,7 @@ In case when your function is a function with only one ArithmeticPrimary argumen
 
 In case when you are implementing more complex functions like GROUP_CONCAT, both the DQL parser and the SQL implementations are required.
 
-If you want to add a new function to this library feel free to fork it and create a pull request with your implementation. Please remember to update the documentation (this README.md file) with your new function description and add the necessary tests (and/or test fixtures). All new functions MUST be implemented for both supported platforms (MySQL and PostgreSQL).
+If you want to add a new function to this library feel free to fork it and create a pull request with your implementation. Please remember to update the documentation (this README.md file) with your new function description and add the necessary tests (and/or test fixtures). All new functions MUST be implemented for all supported platforms (MySQL, PostgreSQL and SQLite).
 
 Field Types
 ===========

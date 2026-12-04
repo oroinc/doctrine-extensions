@@ -9,6 +9,7 @@ use Doctrine\ORM\Query\SqlWalker;
 use Oro\ORM\Query\AST\Functions\Cast;
 use Oro\ORM\Query\AST\Platform\Functions\Mysql\Cast as MysqlCast;
 use Oro\ORM\Query\AST\Platform\Functions\Postgresql\Cast as PostgresqlCast;
+use Oro\ORM\Query\AST\Platform\Functions\Sqlite\Cast as SqliteCast;
 use Oro\Tests\TestCase;
 
 class CastTest extends TestCase
@@ -107,6 +108,18 @@ class CastTest extends TestCase
     public function testPostgresqlCastWithMalformedType(string $type): void
     {
         $castFunction = new PostgresqlCast([Cast::PARAMETER_KEY => '1', Cast::TYPE_KEY => $type]);
+
+        $this->expectException(\InvalidArgumentException::class);
+
+        $castFunction->getSql($this->createMock(SqlWalker::class));
+    }
+
+    /**
+     * @dataProvider malformedTypeDataProvider
+     */
+    public function testSqliteCastWithMalformedType(string $type): void
+    {
+        $castFunction = new SqliteCast([Cast::PARAMETER_KEY => '1', Cast::TYPE_KEY => $type]);
 
         $this->expectException(\InvalidArgumentException::class);
 

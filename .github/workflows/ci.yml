@@ -70,3 +70,34 @@ jobs:
 
       - name: Tear down tests
         run: vendor/bin/phpunit --configuration tests/config/${{ matrix.db }}.phpunit.xml tests/Oro/Tests/Connection/TearDownTest.php
+
+  test-sqlite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: [8.1, 8.2, 8.3, 8.4]
+        composer-flags: ['', '--prefer-lowest']
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer self-update
+          composer update --prefer-dist --optimize-autoloader --no-interaction --no-suggest ${{ matrix.composer-flags }}
+
+      - name: Run setup tests
+        run: vendor/bin/phpunit --configuration tests/config/sqlite.phpunit.xml tests/Oro/Tests/Connection/SetupTest.php
+
+      - name: Run test suite
+        run: vendor/bin/phpunit --configuration tests/config/sqlite.phpunit.xml --testsuite="Oro Doctrine Extensions Test Suite"
+
+      - name: Tear down tests
+        run: vendor/bin/phpunit --configuration tests/config/sqlite.phpunit.xml tests/Oro/Tests/Connection/TearDownTest.php
